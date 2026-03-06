@@ -14,7 +14,7 @@ class ChatbotEngine:
         self.openai_client = AzureOpenAI(
             azure_endpoint=AZURE_OPENAI_ENDPOINT,
             api_key=AZURE_OPENAI_KEY,
-            api_version=AZURE_OPENAI_API_VERSION  # Uses config value consistently
+            api_version=AZURE_OPENAI_API_VERSION
         )
         self.search_credential = AzureKeyCredential(AZURE_SEARCH_KEY)
 
