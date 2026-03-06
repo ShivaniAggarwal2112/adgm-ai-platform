@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Step {{ step_num }} - ADGM Wizard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f5f7fa; }
+        .header { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; padding: 20px 40px; }
+        .progress-bar { background: rgba(255,255,255,0.2); height: 8px; border-radius: 4px; margin-top: 15px; }
+        .progress-fill { background: #28a745; height: 100%; border-radius: 4px; transition: width 0.3s; }
+        .step-info { font-size: 14px; opacity: 0.9; margin-bottom: 8px; }
+        .container { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        .card { background: white; border-radius: 15px; padding: 40px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h2 { color: #1e3c72; margin-bottom: 10px; font-size: 26px; }
+        .description { color: #666; margin-bottom: 30px; line-height: 1.6; }
+        .form-group { margin-bottom: 25px; }
+        label { display: block; font-weight: 600; color: #333; margin-bottom: 8px; font-size: 14px; }
+        .required { color: #dc3545; }
+        input, select, textarea { width: 100%; padding: 12px 15px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 14px; font-family: inherit; transition: border 0.3s; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: #1e3c72; }
+        input.auto-filled { background: #f0fff4; border-color: #28a745; }
+        .auto-badge { display: inline-block; background: #28a745; color: white; font-size: 11px; padding: 2px 8px; border-radius: 10px; margin-left: 8px; }
+        .help-text { font-size: 13px; color: #999; margin-top: 5px; font-style: italic; }
+        .checkbox-group { display: flex; align-items: center; margin-bottom: 12px; }
+        .checkbox-group input[type="checkbox"] { width: auto; margin-right: 10px; }
+        .btn-container { display: flex; gap: 15px; justify-content: space-between; margin-top: 40px; padding-top: 30px; border-top: 1px solid #e0e0e0; }
+        .btn { padding: 14px 35px; border: none; border-radius: 25px; font-size: 16px; font-weight: bold; cursor: pointer; transition: transform 0.2s; }
+        .btn-back { background: #f8f9fa; color: #666; }
+        .btn-next { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; }
+        .btn:hover { transform: scale(1.05); }
+        .error-msg { background: #fff3f3; border-left: 4px solid #dc3545; padding: 12px 15px; border-radius: 5px; color: #dc3545; margin-bottom: 20px; display: none; }
+        .error-msg.show { display: block; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="step-info">Step {{ step_num }} of {{ total_steps }}</div>
+        <h1>{{ step.title }}</h1>
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: {{ (step_num / total_steps * 100)|round }}%"></div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="card">
+            {% if step.description %}
+            <p class="description">{{ step.description }}</p>
+            {% endif %}
+            
+            <div class="error-msg" id="errorMsg"></div>
+            
+            <form id="wizardForm">
+                {% for field in step.fields %}
+                <div class="form-group">
+                    <label>
+                        {{ field.label }}
+                        {% if field.required %}<span class="required">*</span>{% endif %}
+                        {% if field.id in extracted_fields %}
+                        <span class="auto-badge">✓ Auto-filled</span>
+                        {% endif %}
+                    </label>
+                    
+                    {% if field.type == 'text' or field.type == 'email' or field.type == 'tel' or field.type == 'number' %}
+                    <input 
+                        type="{{ field.type }}" 
+                        id="{{ field.id }}" 
+                        name="{{ field.id }}"
+                        value="{{ saved_data.get(field.id, '') }}"
+                        {% if field.required %}required{% endif %}
+                        {% if field.id in extracted_fields %}class="auto-filled"{% endif %}
+                    >
+                    
+                    {% elif field.type == 'select' %}
+                    <select id="{{ field.id }}" name="{{ field.id }}" {% if field.required %}required{% endif %}>
+                        <option value="">-- Select --</option>
+                        {% for option in field.options %}
+                        <option value="{{ option }}" {% if saved_data.get(field.id) == option %}selected{% endif %}>{{ option }}</option>
+                        {% endfor %}
+                    </select>
+                    
+                    {% elif field.type == 'textarea' %}
+                    <textarea id="{{ field.id }}" name="{{ field.id }}" rows="4" {% if field.required %}required{% endif %}>{{ saved_data.get(field.id, '') }}</textarea>
+                    
+                    {% elif field.type == 'checkbox' %}
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="{{ field.id }}" name="{{ field.id }}" {% if saved_data.get(field.id) %}checked{% endif %}>
+                        <label for="{{ field.id }}" style="margin: 0;">{{ field.label }}</label>
+                    </div>
+                    
+                    {% elif field.type == 'radio' %}
+                    {% for option in field.options %}
+                    <div class="checkbox-group">
+                        <input type="radio" id="{{ field.id }}_{{ loop.index }}" name="{{ field.id }}" value="{{ option }}" {% if saved_data.get(field.id) == option %}checked{% endif %}>
+                        <label for="{{ field.id }}_{{ loop.index }}" style="margin: 0;">{{ option }}</label>
+                    </div>
+                    {% endfor %}
+                    {% endif %}
+                    
+                    {% if field.help %}
+                    <div class="help-text">💡 {{ field.help }}</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </form>
+            
+            <div class="btn-container">
+                {% if step_num > 1 %}
+                <button class="btn btn-back" onclick="goBack()">← Back</button>
+                {% else %}
+                <div></div>
+                {% endif %}
+                <button class="btn btn-next" onclick="saveAndContinue()">
+                    {% if step_num == total_steps %}Review & Generate →{% else %}Next Step →{% endif %}
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function goBack() {
+            window.location.href = '/wizard/step/{{ step_num - 1 }}';
+        }
+        
+        async function saveAndContinue() {
+            const form = document.getElementById('wizardForm');
+            const formData = new FormData(form);
+            const data = {};
+            
+            for (let [key, value] of formData.entries()) {
+                if (form.elements[key].type === 'checkbox') {
+                    data[key] = form.elements[key].checked;
+                } else {
+                    data[key] = value;
+                }
+            }
+            
+            try {
+                const response = await fetch('/wizard/save', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        step: {{ step_num }},
+                        data: data
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    if (result.complete) {
+                        window.location.href = result.redirect;
+                    } else {
+                        window.location.href = '/wizard/step/' + result.next_step;
+                    }
+                } else {
+                    document.getElementById('errorMsg').textContent = result.error || 'Validation error';
+                    document.getElementById('errorMsg').classList.add('show');
+                    window.scrollTo(0, 0);
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+    </script>
+</body>
+</html>

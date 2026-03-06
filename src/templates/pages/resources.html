@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Resources - ADGM AI Platform</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', 'Segoe UI', sans-serif; background: #f5f7fa; }
+        .navbar { background: white; padding: 20px 40px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 20px; font-weight: 700; color: #1e3c72; }
+        .nav-links a { margin-left: 25px; text-decoration: none; color: #666; }
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        h1 { font-size: 40px; color: #1e3c72; margin-bottom: 40px; }
+        .resource-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
+        .resource-card { background: white; border-radius: 15px; padding: 30px; box-shadow: 0 2px 15px rgba(0,0,0,0.08); transition: all 0.3s; }
+        .resource-card:hover { transform: translateY(-5px); box-shadow: 0 5px 25px rgba(0,0,0,0.15); }
+        .resource-icon { font-size: 48px; margin-bottom: 15px; }
+        .resource-card h3 { color: #1e3c72; margin-bottom: 12px; font-size: 20px; }
+        .resource-card p { color: #666; font-size: 14px; line-height: 1.6; margin-bottom: 20px; }
+        .resource-link { display: inline-block; padding: 10px 20px; background: #1e3c72; color: white; border-radius: 20px; text-decoration: none; font-size: 13px; font-weight: 600; transition: all 0.2s; }
+        .resource-link:hover { background: #2a5298; transform: scale(1.05); }
+        .calc-card { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; }
+        .calc-card h3, .calc-card p { color: white; }
+        .calc-card .resource-link { background: white; color: #1e3c72; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">🏛️ ADGM AI Platform</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/chatbot">Chatbot</a>
+            <a href="/wizard">Apply</a>
+            <a href="/resources">Resources</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <h1>📚 Resource Center</h1>
+        
+        <div class="resource-grid">
+            <div class="resource-card">
+                <div class="resource-icon">📄</div>
+                <h3>Blank GIRA Form</h3>
+                <p>Download the official ADGM GIRA application form in PDF format</p>
+                <a href="https://en.adgm.com/documents/forms-and-templates" target="_blank" class="resource-link">Download →</a>
+            </div>
+            
+            <div class="resource-card">
+                <div class="resource-icon">🌐</div>
+                <h3>FSRA Connect Portal</h3>
+                <p>Submit your completed application directly to ADGM FSRA</p>
+                <a href="https://fsraconnect.adgm.com" target="_blank" class="resource-link">Open Portal →</a>
+            </div>
+            
+            <div class="resource-card">
+                <div class="resource-icon">📋</div>
+                <h3>Document Checklist</h3>
+                <p>Complete list of required documents for ADGM license application</p>
+                <a href="#" class="resource-link">View Checklist →</a>
+            </div>
+            
+            <div class="resource-card calc-card">
+                <div class="resource-icon">💰</div>
+                <h3>Fee Calculator</h3>
+                <p>Calculate application and annual fees based on your activities</p>
+                <a href="#" class="resource-link">Calculate Fees →</a>
+            </div>
+            
+            <div class="resource-card">
+                <div class="resource-icon">📖</div>
+                <h3>FSRA Rulebooks</h3>
+                <p>Access complete ADGM regulatory framework and guidance</p>
+                <a href="https://en.adgm.com/doing-business/regulation" target="_blank" class="resource-link">View Rules →</a>
+            </div>
+            
+            <div class="resource-card">
+                <div class="resource-icon">⏱</div>
+                <h3>Timeline Guide</h3>
+                <p>Understand the typical licensing process timeline (3-6 months)</p>
+                <a href="#" class="resource-link">View Timeline →</a>
+            </div>
+            
+            <div class="resource-card">
+                <div class="resource-icon">🎓</div>
+                <h3>Training Videos</h3>
+                <p>Step-by-step tutorials on completing your ADGM application</p>
+                <a href="#" class="resource-link">Watch Videos →</a>
+            </div>
+            
+            <div class="resource-card">
+                <div class="resource-icon">💬</div>
+                <h3>FAQ</h3>
+                <p>Frequently asked questions about ADGM licensing and regulations</p>
+                <a href="#" class="resource-link">Read FAQs →</a>
+            </div>
+            
+            <div class="resource-card">
+                <div class="resource-icon">📞</div>
+                <h3>Contact ADGM</h3>
+                <p>Get in touch with ADGM FSRA for specific queries</p>
+                <a href="https://www.adgm.com/contact-us" target="_blank" class="resource-link">Contact →</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

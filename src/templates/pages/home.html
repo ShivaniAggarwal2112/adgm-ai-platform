@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADGM AI Platform | Powered by Fractal</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', 'Segoe UI', sans-serif; color: #333; }
+        
+        /* Header */
+        .navbar { background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.05); padding: 0 40px; display: flex; justify-content: space-between; align-items: center; height: 70px; position: sticky; top: 0; z-index: 100; }
+        .logo { font-size: 20px; font-weight: 700; color: #1e3c72; }
+        .logo-sub { font-size: 12px; color: #999; font-weight: 400; }
+        .nav-links { display: flex; gap: 30px; align-items: center; }
+        .nav-links a { text-decoration: none; color: #666; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: #1e3c72; }
+        .btn-login { background: #1e3c72; color: white; padding: 10px 25px; border-radius: 20px; border: none; cursor: pointer; font-weight: 600; }
+        
+        /* Hero */
+        .hero { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; padding: 100px 40px; text-align: center; }
+        .hero h1 { font-size: 52px; margin-bottom: 20px; font-weight: 700; }
+        .hero p { font-size: 22px; opacity: 0.95; margin-bottom: 40px; max-width: 700px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+        .hero-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .btn { padding: 16px 40px; border-radius: 30px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-block; border: none; }
+        .btn-primary { background: white; color: #1e3c72; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .btn-secondary { background: rgba(255,255,255,0.2); color: white; border: 2px solid white; }
+        .btn-secondary:hover { background: rgba(255,255,255,0.3); }
+        
+        /* Stats */
+        .stats { display: flex; justify-content: center; gap: 80px; padding: 60px 40px; background: #f8f9fa; flex-wrap: wrap; }
+        .stat { text-align: center; }
+        .stat-num { font-size: 48px; font-weight: 700; color: #1e3c72; }
+        .stat-label { color: #666; margin-top: 8px; font-size: 14px; }
+        
+        /* Features */
+        .features { padding: 80px 40px; max-width: 1200px; margin: 0 auto; }
+        .features h2 { text-align: center; font-size: 40px; color: #1e3c72; margin-bottom: 60px; }
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
+        .feature-card { background: white; border-radius: 20px; padding: 40px 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: all 0.3s; border: 2px solid transparent; }
+        .feature-card:hover { transform: translateY(-8px); box-shadow: 0 10px 40px rgba(30,60,114,0.15); border-color: #1e3c72; }
+        .feature-icon { font-size: 56px; margin-bottom: 20px; }
+        .feature-card h3 { font-size: 22px; color: #1e3c72; margin-bottom: 15px; }
+        .feature-card p { color: #666; line-height: 1.7; margin-bottom: 20px; }
+        .feature-card .btn { font-size: 14px; padding: 12px 30px; }
+        
+        /* CTA */
+        .cta { background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%); color: white; padding: 80px 40px; text-align: center; }
+        .cta h2 { font-size: 36px; margin-bottom: 20px; }
+        .cta p { font-size: 18px; opacity: 0.9; margin-bottom: 30px; }
+        
+        /* Footer */
+        .footer { background: #1a1a1a; color: #999; padding: 40px; text-align: center; }
+        .footer a { color: #1e3c72; text-decoration: none; }
+        .fractal-badge { display: inline-block; margin-top: 15px; padding: 8px 20px; background: rgba(30,60,114,0.1); border-radius: 20px; color: #1e3c72; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div>
+            <div class="logo">🏛️ ADGM AI Platform</div>
+            <div class="logo-sub">Powered by Fractal</div>
+        </div>
+        <div class="nav-links">
+            <a href="/chatbot">Chatbot</a>
+            <a href="/wizard">Apply Now</a>
+            <a href="/resources">Resources</a>
+            <button class="btn-login" onclick="window.location.href='/login'">Login (Coming Soon)</button>
+        </div>
+    </nav>
+    
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Your Intelligent ADGM Partner</h1>
+        <p>Get instant answers to regulatory questions and complete your license application in 30 minutes with AI-powered assistance</p>
+        <div class="hero-buttons">
+            <a href="/chatbot" class="btn btn-primary">💬 Ask Questions</a>
+            <a href="/wizard" class="btn btn-secondary">📝 Apply for License</a>
+        </div>
+    </section>
+    
+    <!-- Stats -->
+    <section class="stats">
+        <div class="stat">
+            <div class="stat-num">20hrs</div>
+            <div class="stat-label">Time Saved</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num">95%</div>
+            <div class="stat-label">Accuracy Rate</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num">8min</div>
+            <div class="stat-label">Avg Response Time</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num">24/7</div>
+            <div class="stat-label">Always Available</div>
+        </div>
+    </section>
+    
+    <!-- Features -->
+    <section class="features">
+        <h2>Everything You Need in One Platform</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3>AI Chatbot</h3>
+                <p>Ask any question about ADGM regulations and get instant answers with source citations and confidence scoring. Supports English and Arabic.</p>
+                <a href="/chatbot" class="btn btn-primary">Try Chatbot →</a>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">📝</div>
+                <h3>License Application Wizard</h3>
+                <p>Upload your business plan and let AI auto-fill 70% of your GIRA application. Complete the rest in 8 guided steps.</p>
+                <a href="/wizard" class="btn btn-primary">Start Application →</a>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Pre-Qualification Check</h3>
+                <p>Find out if you're eligible for ADGM licensing in under 2 minutes. Get personalized guidance on next steps.</p>
+                <a href="/wizard" class="btn btn-primary">Check Eligibility →</a>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>Resource Center</h3>
+                <p>Access blank GIRA forms, fee calculators, document checklists, and direct links to FSRA Connect portal.</p>
+                <a href="/resources" class="btn btn-primary">View Resources →</a>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">✅</div>
+                <h3>Smart Validation</h3>
+                <p>Real-time validation against FSRA rules. Know immediately if capital requirements, documents, or details need adjustment.</p>
+                <a href="/wizard" class="btn btn-primary">Learn More →</a>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">📄</div>
+                <h3>PDF Generation</h3>
+                <p>Download your completed GIRA application as a professional PDF, ready for submission to FSRA Connect.</p>
+                <a href="/wizard" class="btn btn-primary">Generate PDF →</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA -->
+    <section class="cta">
+        <h2>Ready to Get Started?</h2>
+        <p>Join hundreds of companies streamlining their ADGM application process</p>
+        <a href="/wizard" class="btn btn-primary">Start Your Application Now →</a>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 ADGM AI Platform | Built for <a href="https://www.adgm.com" target="_blank">Abu Dhabi Global Market</a></p>
+        <div class="fractal-badge">⚡ Powered by Fractal Analytics</div>
+        <p style="font-size: 12px; margin-top: 20px; color: #666;">
+            Expandable to Qatar Central Bank | CBUAE | SAMA | Bahrain CBB
+        </p>
+    </footer>
+</body>
+</html>

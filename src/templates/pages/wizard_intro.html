@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Apply for License - ADGM AI Platform</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', 'Segoe UI', sans-serif; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .container { background: white; border-radius: 25px; max-width: 900px; width: 100%; padding: 60px 50px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+        h1 { font-size: 42px; color: #1e3c72; margin-bottom: 15px; text-align: center; }
+        .subtitle { text-align: center; color: #666; font-size: 18px; margin-bottom: 40px; }
+        .feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; margin: 40px 0; }
+        .feature { padding: 20px; background: #f8f9fa; border-radius: 15px; display: flex; align-items: start; gap: 15px; }
+        .feature-icon { font-size: 36px; }
+        .feature-text h3 { color: #1e3c72; font-size: 16px; margin-bottom: 5px; }
+        .feature-text p { color: #666; font-size: 13px; line-height: 1.5; }
+        .timeline { background: #fffbf0; padding: 25px; border-radius: 15px; border-left: 4px solid #ffc107; margin: 30px 0; }
+        .timeline h3 { color: #f57c00; margin-bottom: 15px; }
+        .timeline-item { display: flex; gap: 15px; margin: 12px 0; font-size: 14px; }
+        .timeline-num { background: #1e3c72; color: white; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px; flex-shrink: 0; }
+        .btn-start { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; padding: 18px 50px; border: none; border-radius: 30px; font-size: 18px; font-weight: bold; cursor: pointer; display: block; margin: 30px auto 0; transition: transform 0.2s; }
+        .btn-start:hover { transform: scale(1.05); }
+        .back-link { text-align: center; margin-top: 20px; }
+        .back-link a { color: #1e3c72; text-decoration: none; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📝 ADGM License Application</h1>
+        <p class="subtitle">Complete your GIRA application in 30 minutes with AI assistance</p>
+        
+        <div class="feature-grid">
+            <div class="feature">
+                <div class="feature-icon">📤</div>
+                <div class="feature-text">
+                    <h3>Smart Upload</h3>
+                    <p>Upload business plan - auto-fill 70% of form fields</p>
+                </div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">✅</div>
+                <div class="feature-text">
+                    <h3>Real-Time Validation</h3>
+                    <p>Instant checks against FSRA requirements</p>
+                </div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📋</div>
+                <div class="feature-text">
+                    <h3>Document Checklist</h3>
+                    <p>Know exactly what documents you need</p>
+                </div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📄</div>
+                <div class="feature-text">
+                    <h3>PDF Generation</h3>
+                    <p>Download filled GIRA ready for FSRA</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="timeline">
+            <h3>⏱ Application Process (8 Steps)</h3>
+            <div class="timeline-item"><div class="timeline-num">0</div> Smart upload (optional) - 2 mins</div>
+            <div class="timeline-item"><div class="timeline-num">1</div> Pre-qualification check - 2 mins</div>
+            <div class="timeline-item"><div class="timeline-num">2</div> Entity information - 3 mins</div>
+            <div class="timeline-item"><div class="timeline-num">3</div> Regulated activities - 3 mins</div>
+            <div class="timeline-item"><div class="timeline-num">4</div> Ownership & control - 5 mins</div>
+            <div class="timeline-item"><div class="timeline-num">5</div> Key individuals - 4 mins</div>
+            <div class="timeline-item"><div class="timeline-num">6</div> Business plan & financials - 5 mins</div>
+            <div class="timeline-item"><div class="timeline-num">7</div> Risk & compliance - 4 mins</div>
+            <div class="timeline-item"><div class="timeline-num">8</div> Review & submit - 2 mins</div>
+        </div>
+        
+        <button class="btn-start" onclick="startWizard()">Start My Application →</button>
+        
+        <div class="back-link">
+            <a href="/">← Back to Home</a>
+        </div>
+    </div>
+    
+    <script>
+        async function startWizard() {
+            const response = await fetch('/wizard/start', {method: 'POST'});
+            const data = await response.json();
+            window.location.href = data.redirect;
+        }
+    </script>
+</body>
+</html>

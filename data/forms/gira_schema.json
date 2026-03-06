@@ -1,0 +1,137 @@
+{
+  "form_name": "GIRA - General Information for Regulated Activities",
+  "version": "2024",
+  "total_steps": 8,
+  "steps": [
+    {
+      "step": 1,
+      "title": "Pre-Qualification Check",
+      "fields": [
+        {"id": "has_company", "label": "Do you have an existing legal entity?", "type": "radio", "options": ["Yes", "No"], "required": true, "help": "You must have a legal entity to apply for ADGM license"},
+        {"id": "company_jurisdiction", "label": "Entity jurisdiction", "type": "select", "options": ["UAE", "GCC", "Other"], "required": true, "conditional": "has_company=Yes"},
+        {"id": "has_financials", "label": "Do you have audited financial statements (last 3 years)?", "type": "radio", "options": ["Yes", "No"], "required": true},
+        {"id": "has_business_plan", "label": "Do you have a detailed business plan?", "type": "radio", "options": ["Yes", "No"], "required": true},
+        {"id": "capital_available", "label": "Available capital (AED)", "type": "number", "required": true, "help": "Minimum AED 2M for most activities, AED 50M for banking"}
+      ]
+    },
+    {
+      "step": 2,
+      "title": "Entity Information",
+      "fields": [
+        {"id": "entity_type", "label": "Entity type", "type": "select", "options": ["Commercial Company", "Branch of Foreign Company", "Representative Office"], "required": true},
+        {"id": "entity_name", "label": "Proposed ADGM entity name", "type": "text", "required": true, "help": "Must end with appropriate suffix (Ltd, LLC, etc.)"},
+        {"id": "parent_company", "label": "Parent company name (if branch)", "type": "text", "conditional": "entity_type=Branch of Foreign Company"},
+        {"id": "parent_jurisdiction", "label": "Parent jurisdiction", "type": "text", "conditional": "entity_type=Branch of Foreign Company"},
+        {"id": "office_location", "label": "Preferred ADGM office location", "type": "select", "options": ["ADGM Square", "Abu Dhabi Global Market - Al Maryah Island"], "required": true}
+      ]
+    },
+    {
+      "step": 3,
+      "title": "Regulated Activities",
+      "description": "Select all regulated activities you intend to conduct",
+      "fields": [
+        {"id": "activity_banking", "label": "Accepting Deposits / Banking", "type": "checkbox", "capital_required": "50000000"},
+        {"id": "activity_dealing", "label": "Dealing in Investments as Principal", "type": "checkbox", "capital_required": "2000000"},
+        {"id": "activity_advisory", "label": "Advising on Financial Products", "type": "checkbox", "capital_required": "2000000"},
+        {"id": "activity_managing", "label": "Managing Assets / Fund Management", "type": "checkbox", "capital_required": "2000000"},
+        {"id": "activity_arranging", "label": "Arranging Deals in Investments", "type": "checkbox", "capital_required": "2000000"},
+        {"id": "activity_insurance", "label": "Insurance Business", "type": "checkbox", "capital_required": "10000000"},
+        {"id": "activity_crypto", "label": "Virtual Asset Activities", "type": "checkbox", "capital_required": "2000000"},
+        {"id": "activity_other", "label": "Other (specify)", "type": "text"}
+      ]
+    },
+    {
+      "step": 4,
+      "title": "Ownership & Control",
+      "fields": [
+        {"id": "num_shareholders", "label": "Number of shareholders/partners", "type": "number", "required": true, "min": 1},
+        {"id": "shareholders", "label": "Shareholder details", "type": "repeatable", "min_items": 1, "fields": [
+          {"id": "sh_name", "label": "Full name", "type": "text", "required": true},
+          {"id": "sh_nationality", "label": "Nationality", "type": "text", "required": true},
+          {"id": "sh_ownership", "label": "Ownership %", "type": "number", "required": true, "min": 0, "max": 100},
+          {"id": "sh_is_ubo", "label": "Ultimate Beneficial Owner (UBO)?", "type": "checkbox"}
+        ]},
+        {"id": "corporate_structure", "label": "Upload corporate structure chart", "type": "file", "accept": ".pdf,.png,.jpg", "help": "Visual chart showing ownership and control structure"}
+      ]
+    },
+    {
+      "step": 5,
+      "title": "Key Individuals",
+      "description": "FSRA requires Approved Persons for key roles",
+      "fields": [
+        {"id": "ceo_name", "label": "Chief Executive Officer", "type": "text", "required": true},
+        {"id": "ceo_email", "label": "CEO Email", "type": "email", "required": true},
+        {"id": "mlro_name", "label": "Money Laundering Reporting Officer (MLRO)", "type": "text", "required": true, "help": "Required for all regulated entities"},
+        {"id": "mlro_email", "label": "MLRO Email", "type": "email", "required": true},
+        {"id": "compliance_officer", "label": "Compliance Officer", "type": "text", "required": true},
+        {"id": "cfo_name", "label": "Chief Financial Officer", "type": "text"},
+        {"id": "board_members", "label": "Number of board members", "type": "number", "min": 1}
+      ]
+    },
+    {
+      "step": 6,
+      "title": "Business Plan & Financials",
+      "fields": [
+	{"id": "business_plan_upload", "label": "Upload business plan", "type": "file", "accept": ".pdf,.docx", "required": false, "help": "Must include: market analysis, revenue projections, risk assessment"},
+	{"id": "financial_projections", "label": "Upload 3-year financial projections", "type": "file", "accept": ".pdf,.xlsx", "required": false},
+        {"id": "capital_commitment", "label": "Initial capital amount (AED)", "type": "number", "required": true},
+        {"id": "capital_source", "label": "Source of capital", "type": "textarea", "required": true, "help": "Describe where capital is coming from"},
+        {"id": "auditor", "label": "Proposed external auditor", "type": "text", "help": "Must be ADGM-registered auditor"}
+      ]
+    },
+    {
+      "step": 7,
+      "title": "Risk & Compliance",
+      "fields": [
+        {"id": "aml_policy", "label": "AML/CFT Policy", "type": "file", "accept": ".pdf", "required": true},
+        {"id": "risk_management", "label": "Risk Management Framework", "type": "file", "accept": ".pdf", "required": true},
+        {"id": "compliance_manual", "label": "Compliance Manual", "type": "file", "accept": ".pdf"},
+        {"id": "it_systems", "label": "Description of IT systems and cybersecurity", "type": "textarea", "required": true},
+        {"id": "insurance", "label": "Professional Indemnity Insurance details", "type": "textarea", "help": "Required minimum coverage varies by activity"}
+      ]
+    },
+    {
+      "step": 8,
+      "title": "Review & Submit",
+      "description": "Review all information before generating your application",
+      "fields": [
+        {"id": "declaration", "label": "I declare that all information provided is true and accurate", "type": "checkbox", "required": true},
+        {"id": "contact_name", "label": "Primary contact person", "type": "text", "required": true},
+        {"id": "contact_email", "label": "Contact email", "type": "email", "required": true},
+        {"id": "contact_phone", "label": "Contact phone", "type": "tel", "required": true}
+      ]
+    }
+  ],
+  "validation_rules": {
+    "capital_validation": {
+      "banking": 50000000,
+      "insurance": 10000000,
+      "default": 2000000
+    },
+    "entity_name_suffix": ["Ltd", "LLC", "Limited", "Inc"],
+    "min_board_members": 2
+  },
+  "required_documents": {
+    "all_applicants": [
+      "Completed GIRA form",
+      "Business plan",
+      "3-year financial projections",
+      "Corporate structure chart",
+      "AML/CFT policy",
+      "Risk management framework",
+      "Passport copies of all shareholders and directors",
+      "Proof of address for shareholders",
+      "CVs for all Approved Persons"
+    ],
+    "banking": [
+      "Banking license from home jurisdiction",
+      "Last 3 years audited financials",
+      "Capital adequacy calculations"
+    ],
+    "branch": [
+      "Certificate of good standing from parent jurisdiction",
+      "Board resolution authorizing ADGM branch",
+      "Parent company financials"
+    ]
+  }
+}

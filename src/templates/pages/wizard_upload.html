@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Documents - ADGM Wizard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f5f7fa; }
+        .header { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; padding: 25px 40px; }
+        .header h1 { font-size: 24px; }
+        .header p { opacity: 0.9; margin-top: 5px; font-size: 14px; }
+        .container { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        .card { background: white; border-radius: 15px; padding: 40px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 30px; }
+        .card h2 { color: #1e3c72; margin-bottom: 10px; font-size: 22px; }
+        .card p { color: #666; margin-bottom: 25px; line-height: 1.6; }
+        .upload-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 30px 0; }
+        .upload-box { border: 2px dashed #ccc; border-radius: 10px; padding: 30px 20px; text-align: center; cursor: pointer; transition: all 0.3s; position: relative; }
+        .upload-box:hover { border-color: #1e3c72; background: #f8f9fa; }
+        .upload-box.uploaded { border-color: #28a745; background: #f0fff4; }
+        .upload-icon { font-size: 48px; margin-bottom: 15px; }
+        .upload-box h3 { font-size: 16px; color: #333; margin-bottom: 8px; }
+        .upload-box p { font-size: 13px; color: #999; margin: 0; }
+        .upload-box input { display: none; }
+        .checkmark { position: absolute; top: 10px; right: 10px; font-size: 24px; color: #28a745; display: none; }
+        .uploaded .checkmark { display: block; }
+        .btn-container { display: flex; gap: 15px; justify-content: center; margin-top: 40px; }
+        .btn { padding: 15px 40px; border: none; border-radius: 25px; font-size: 16px; font-weight: bold; cursor: pointer; transition: transform 0.2s; }
+        .btn-primary { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; }
+        .btn-secondary { background: #f8f9fa; color: #666; border: 2px solid #ddd; }
+        .btn:hover { transform: scale(1.05); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+        .processing { display: none; text-align: center; padding: 30px; }
+        .processing.active { display: block; }
+        .spinner { border: 4px solid #f3f3f3; border-top: 4px solid #1e3c72; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; margin: 0 auto 20px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .benefit-box { background: #fffbf0; border-left: 4px solid #ffc107; padding: 15px 20px; margin: 20px 0; border-radius: 5px; }
+        .benefit-box strong { color: #f57c00; display: block; margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📤 Smart Document Upload</h1>
+        <p>Upload existing documents to auto-fill your application (saves 15-20 minutes)</p>
+    </div>
+    
+    <div class="container">
+        <div class="card">
+            <h2>Upload Your Documents (Optional)</h2>
+            <p>Our AI will extract relevant information and pre-fill the application form. You can review and edit everything before submission.</p>
+            
+            <div class="benefit-box">
+                <strong>💡 Time Saver</strong>
+                Average users save 18 minutes by uploading documents. Fields are extracted automatically and you only need to verify them.
+            </div>
+            
+            <div class="upload-grid">
+                <label class="upload-box" id="bp-box">
+                    <div class="checkmark">✓</div>
+                    <div class="upload-icon">📄</div>
+                    <h3>Business Plan</h3>
+                    <p>Auto-fills: company details, activities, financials</p>
+                    <input type="file" id="business_plan" accept=".pdf" onchange="handleUpload(this, 'bp-box')">
+                </label>
+                
+                <label class="upload-box" id="cert-box">
+                    <div class="checkmark">✓</div>
+                    <div class="upload-icon">🏢</div>
+                    <h3>Company Certificate</h3>
+                    <p>Auto-fills: entity name, jurisdiction, reg number</p>
+                    <input type="file" id="company_cert" accept=".pdf" onchange="handleUpload(this, 'cert-box')">
+                </label>
+                
+                <label class="upload-box" id="passport-box">
+                    <div class="checkmark">✓</div>
+                    <div class="upload-icon">🛂</div>
+                    <h3>Passport/ID</h3>
+                    <p>Auto-fills: personal details, nationality</p>
+                    <input type="file" id="passport" accept=".pdf,.jpg,.png" onchange="handleUpload(this, 'passport-box')">
+                </label>
+            </div>
+            
+            <div class="processing" id="processing">
+                <div class="spinner"></div>
+                <p><strong>Extracting information from your documents...</strong></p>
+                <p style="font-size: 14px; color: #666; margin-top: 10px;">This may take 10-15 seconds</p>
+            </div>
+            
+            <div class="btn-container">
+                <button class="btn btn-secondary" onclick="skipUpload()">Skip & Fill Manually</button>
+                <button class="btn btn-primary" id="continueBtn" onclick="processDocuments()" disabled>Continue with Extracted Data →</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let uploadedFiles = {};
+        
+        function handleUpload(input, boxId) {
+            if (input.files && input.files[0]) {
+                uploadedFiles[input.id] = input.files[0];
+                document.getElementById(boxId).classList.add('uploaded');
+                updateContinueButton();
+            }
+        }
+        
+        function updateContinueButton() {
+            const btn = document.getElementById('continueBtn');
+            btn.disabled = Object.keys(uploadedFiles).length === 0;
+        }
+        
+        async function processDocuments() {
+            document.getElementById('processing').classList.add('active');
+            document.getElementById('continueBtn').disabled = true;
+            
+            const formData = new FormData();
+            for (const [key, file] of Object.entries(uploadedFiles)) {
+                formData.append(key, file);
+            }
+            
+            try {
+                const response = await fetch('/wizard/process-uploads', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    alert(`✅ Extracted ${data.extracted_count} fields from your documents!`);
+                    window.location.href = data.redirect;
+                } else {
+                    alert('Error processing documents. Proceeding with manual entry.');
+                    skipUpload();
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+                document.getElementById('processing').classList.remove('active');
+                document.getElementById('continueBtn').disabled = false;
+            }
+        }
+        
+        async function skipUpload() {
+            const response = await fetch('/wizard/skip-upload', { method: 'POST' });
+            const data = await response.json();
+            window.location.href = data.redirect;
+        }
+    </script>
+</body>
+</html>
