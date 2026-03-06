@@ -8,6 +8,7 @@ from werkzeug.utils import secure_filename
 from dotenv import load_dotenv
 
 load_dotenv()
+print("AZURE_OPENAI_KEY:", os.getenv('AZURE_OPENAI_KEY')[:10] if os.getenv('AZURE_OPENAI_KEY') else "NOT SET")
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from config.azure_config import SECRET_KEY
